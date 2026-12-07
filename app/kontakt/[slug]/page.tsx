@@ -1,6 +1,12 @@
 import { notFound } from 'next/navigation';
 import ContactPersonCard from '../../components/ContactPersonCard';
-import { getMemberBySlug, getAllMemberSlugs } from '@/lib/constants/members';
+import {
+    getMemberBySlug,
+    getAllMemberSlugs,
+    type TeamMember,
+} from '@/lib/constants/members';
+import { getContactByName } from '@/lib/database';
+import type { ContactListItem } from '@/lib/database';
 
 export async function generateStaticParams() {
     const slugs = getAllMemberSlugs();
@@ -30,6 +36,33 @@ export async function generateMetadata({
     };
 }
 
+type ContactInfo = NonNullable<TeamMember['contactInfo']>;
+
+/**
+ * The contact record in the database is the source of truth for the admin
+ * edited fields. The static record supplies the details that the database does
+ * not store, such as the date of birth.
+ */
+function mergeContactInfo(
+    base: ContactInfo,
+    record: ContactListItem | null
+): ContactInfo {
+    if (!record) {
+        return base;
+    }
+
+    const phone = record.phones.find((entry) => entry.type === 'phone')?.value;
+    const mobile = record.phones.find((entry) => entry.type === 'mobile')?.value;
+
+    return {
+        ...base,
+        address: record.addresses[0] ?? base.address,
+        phone: phone ?? base.phone,
+        mobile: mobile ?? base.mobile,
+        email: record.emails[0] ?? base.email,
+    };
+}
+
 export default async function ContactPage({
     params,
 }: {
@@ -42,6 +75,9 @@ export default async function ContactPage({
         notFound();
     }
 
+    const record = await getContactByName(contact.name);
+    const contactInfo = mergeContactInfo(contact.contactInfo, record);
+
     return (
         <ContactPersonCard
             name={contact.name}
@@ -51,8 +87,7 @@ export default async function ContactPage({
             profession={contact.profession || ''}
             imageSrc={contact.imageSrc || ''}
             imageAlt={contact.imageAlt || contact.name}
-            contactInfo={contact.contactInfo}
+            contactInfo={contactInfo}
         />
     );
 }
-

@@ -29,7 +29,7 @@ export const contactData: ContactData[] = [
             address: "Am Gute 2R, 38300 Wendessen",
             phone: "05331/7107733",
             mobile: "0171/2741258",
-            email: "rink@wendessen.de",
+            email: "andreas.rink@wolfenbuettel.de",
         },
     },
     {
