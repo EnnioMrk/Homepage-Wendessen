@@ -29,7 +29,7 @@ export const ORTSRAT_MEMBERS: TeamMember[] = [
     {
         name: "Christina Balder",
         position: "Ortsbürgermeisterin",
-        party: "FDP",
+        party: "FLW (Freie Liste Wendessen)",
         imageSrc: "/images/Ortsrat/christina-balder.jpg",
         imageAlt: "Christina Balder - Ortsbürgermeisterin von Wendessen",
         contactSlug: "christina-balder",
@@ -95,7 +95,7 @@ export const ORTSRAT_MEMBERS: TeamMember[] = [
     {
         name: "Klaus-Martin Jungkurth",
         position: "Ortsratsmitglied",
-        party: "parteilos",
+        party: "FLW (Freie Liste Wendessen)",
         imageSrc: "/images/Ortsrat/klaus-martin-jungkurth.jpg",
         imageAlt: "Klaus-Martin Jungkurth - Ortsratsmitglied",
         contactSlug: "klaus-martin-jungkurth",

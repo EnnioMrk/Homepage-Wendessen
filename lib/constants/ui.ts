@@ -131,6 +131,7 @@ export const PARTY_COLORS: Record<string, string> = {
     "B'90": 'bg-green-600',
     AfD: 'bg-blue-600',
     Linke: 'bg-purple-600',
+    "FLW (Freie Liste Wendessen)": 'bg-teal-600',
     parteilos: 'bg-gray-500',
 };
 
@@ -139,6 +140,7 @@ export const PARTY_GRADIENTS: Record<string, string> = {
     FDP: 'from-yellow-500 to-yellow-600',
     CDU: 'from-blue-600 to-blue-700',
     AfD: 'from-sky-500 to-cyan-600',
+    "FLW (Freie Liste Wendessen)": 'from-teal-600 to-teal-700',
     parteilos: 'from-gray-500 to-gray-600',
     "parteilos (aufgestellt für B'90)": 'from-green-600 to-green-700',
     'parteilos (aufgestellt für CDU)': 'from-blue-600 to-blue-700',
